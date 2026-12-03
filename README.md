@@ -163,7 +163,7 @@ S3Mock local (bucket `bergacast`, sans authentification). Modèle : [`.env.examp
 | npm | 12.2.2 | épinglé par `packageManager` dans `frontend/package.json` (voir ci-dessous) |
 | [Docker](https://www.docker.com/) avec Docker Compose v2 | récent | <https://docs.docker.com/get-started/get-docker/> — requis pour la base locale, les tests backend (Testcontainers) et l’image |
 
-Gradle n’a pas besoin d’être installé : le wrapper `backend/gradlew` (Gradle 9.9.1) est fourni.
+Gradle n’a pas besoin d’être installé : le wrapper `backend/gradlew` (Gradle 9.9.3) est fourni.
 
 ### Activation de l’auto-configuration de l’environnement
 
