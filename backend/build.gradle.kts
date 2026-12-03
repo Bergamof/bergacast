@@ -3,8 +3,8 @@ plugins {
     jacoco
     checkstyle
     id("org.springframework.boot") version "4.1.2"
-    id("com.diffplug.spotless") version "8.11.0"
-    id("org.graalvm.buildtools.native") version "1.1.18"
+    id("com.diffplug.spotless") version "8.12.0"
+    id("org.graalvm.buildtools.native") version "1.1.19"
 }
 
 group = "fr.bergadev"
@@ -26,7 +26,7 @@ val springdocVersion = "3.2.0"
 val checkstyleVersion = "14.3.0"
 val jacocoVersion = "0.8.15"
 val palantirJavaFormatVersion = "2.102.0"
-val awsSdkVersion = "2.59.2"
+val awsSdkVersion = "2.59.13"
 
 // swagger-core (springdoc) imports jackson-bom 2.22.1, which wins over the Jackson 2 managed by Spring Boot and has
 // known vulnerabilities. Remove once springdoc ships a swagger-core built on Jackson >= 2.22.3.
