@@ -18,9 +18,9 @@
 	<nav class="pagination" aria-label="Pagination">
 		<span>Cette page n’existe plus.</span>
 		<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- href derives from the already resolved current URL -->
-		<a class="button secondary" href={pageHref(url, page.totalPages - 1)}
-			>Aller à la dernière page</a
-		>
+		<a class="button secondary" href={pageHref(url, page.totalPages - 1)}>
+			Aller à la dernière page
+		</a>
 	</nav>
 {:else if page.totalPages > 1}
 	<nav class="pagination" aria-label="Pagination">
