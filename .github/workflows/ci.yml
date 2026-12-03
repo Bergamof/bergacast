@@ -1046,6 +1046,8 @@ jobs:
           push: false
           load: true
           tags: ${{ env.IMAGE }}
+          # The runtime stage runs `apk upgrade`: never serve it from the cache, or Alpine fixes would be missed.
+          no-cache-filter: runtime
           cache-from: type=gha,scope=frontend-image
           cache-to: type=gha,scope=frontend-image,mode=max
       - name: Check the served SPA
