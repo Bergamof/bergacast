@@ -36,7 +36,7 @@ RUN mkdir /dist \
 # ---------------------------------------------------------------------------
 # Runtime: glibc, CA certificates and tzdata only, no shell
 # ---------------------------------------------------------------------------
-FROM gcr.io/distroless/base-debian13:nonroot@sha256:7fe4df6a4413adf5889960d345a28b4574aea0872ea47684c7244c8d88027dca AS runtime
+FROM gcr.io/distroless/base-debian13:nonroot@sha256:7088bf1cdc94a65af4e0d5ad94518ed489a372dec1ece38ff4411c6c15fb5864 AS runtime
 
 # Native-image looks for the JDK libraries in the directory of the executable.
 COPY --from=build /dist/ /app/
