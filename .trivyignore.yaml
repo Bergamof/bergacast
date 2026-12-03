@@ -11,3 +11,7 @@ vulnerabilities:
     purls: ["pkg:deb/debian/libssl3t64"]
     statement: Debian defers the fix (no patched package); the flaw is a DoS in OpenSSL QUIC frame parsing and the images only use TLS over TCP, with no QUIC listener.
     expired_at: 2027-03-03
+  - id: CVE-2026-124709
+    purls: ["pkg:deb/debian/libssl3t64"]
+    statement: Debian defers the fix (no patched package); the flaw is a memory leak in OpenSSL QUIC stream handling and the images only use TLS over TCP, with no QUIC listener.
+    expired_at: 2027-03-03
