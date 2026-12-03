@@ -702,12 +702,12 @@ jobs:
           persist-credentials: false
       # No build: Java is extracted from the sources (a Gradle build would need JDK 25, Spring AOT and Docker).
       # .svelte files are not analyzed by CodeQL, the TypeScript modules are.
-      - uses: github/codeql-action/init@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+      - uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           languages: java-kotlin, javascript-typescript, actions
           build-mode: none
           queries: security-extended
-      - uses: github/codeql-action/analyze@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+      - uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           output: ${{ runner.temp }}/codeql
       # Every alert of the analysis is printed below and listed in the Security tab. A high or critical result
@@ -1046,6 +1046,8 @@ jobs:
           push: false
           load: true
           tags: ${{ env.IMAGE }}
+          # The runtime stage runs `apk upgrade`: never serve it from the cache, or Alpine fixes would be missed.
+          no-cache-filters: runtime
           cache-from: type=gha,scope=frontend-image
           cache-to: type=gha,scope=frontend-image,mode=max
       - name: Check the served SPA
