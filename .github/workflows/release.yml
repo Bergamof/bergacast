@@ -136,7 +136,7 @@ jobs:
           platforms: linux/amd64
           build-args: VERSION=${{ needs.plan.outputs.version }}
           # The frontend runtime stage runs `apk upgrade`: never serve it from the cache, or Alpine fixes would be missed.
-          no-cache-filter: runtime
+          no-cache-filters: runtime
           push: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
