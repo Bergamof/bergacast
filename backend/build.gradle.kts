@@ -4,7 +4,7 @@ plugins {
     checkstyle
     id("org.springframework.boot") version "4.2.0"
     id("com.diffplug.spotless") version "8.12.0"
-    id("org.graalvm.buildtools.native") version "1.1.19"
+    id("org.graalvm.buildtools.native") version "1.1.20"
 }
 
 group = "fr.bergadev"
