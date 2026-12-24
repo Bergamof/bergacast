@@ -8,7 +8,7 @@
 # ---------------------------------------------------------------------------
 # Static build
 # ---------------------------------------------------------------------------
-FROM node:26-alpine@sha256:0b8e30cad39525bc7475b098af04fae90f37a981945a51bc129288087ec9129f AS build
+FROM node:26-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33 AS build
 ARG NPM_VERSION=12.2.2
 WORKDIR /workspace
 
@@ -28,7 +28,7 @@ RUN npm pkg set version="${VERSION}" && npm run build
 # ---------------------------------------------------------------------------
 # Runtime: static-web-server on Alpine (a shell is needed to write the runtime configuration)
 # ---------------------------------------------------------------------------
-FROM joseluisq/static-web-server:2.44.3-alpine@sha256:b3f7db31db9a68754205b3c0831fe5b066bd1daeb4f45aaa5007847a8c29ede2 AS runtime
+FROM joseluisq/static-web-server:2.44.4-alpine@sha256:aea1e92c0356af5e512845dee98823bf684e6fa89959f274c62f9c052d27aa58 AS runtime
 ENV SPA_ROOT=/srv/admin
 USER root
 # The image is rebuilt upstream only at each static-web-server release: pick up the Alpine security fixes
