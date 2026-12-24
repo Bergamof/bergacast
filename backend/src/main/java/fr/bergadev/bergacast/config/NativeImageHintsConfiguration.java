@@ -6,6 +6,8 @@ import fr.bergadev.bergacast.podcast.NotReservedSlug;
 import fr.bergadev.bergacast.web.InvalidField;
 import java.util.UUID;
 import org.jspecify.annotations.Nullable;
+import org.springdoc.core.mixins.SortedOpenAPIMixin31;
+import org.springdoc.core.mixins.SortedSchemaMixin31;
 import org.springframework.aot.hint.BindingReflectionHintsRegistrar;
 import org.springframework.aot.hint.MemberCategory;
 import org.springframework.aot.hint.RuntimeHints;
@@ -39,6 +41,11 @@ class NativeImageHintsConfiguration {
             // JSON bound outside of controller signatures: the episode upload metadata part (read by hand) and the
             // field errors added to Problem Details properties.
             bindingHints.registerReflectionHints(hints.reflection(), EpisodeInput.class, InvalidField.class);
+            // With springdoc.writer-with-order-by-keys, springdoc writes the OpenAPI document through these Jackson
+            // mix-ins but registers no hint for them: without it, the native one exposes `types` next to `type`.
+            hints.reflection()
+                    .registerType(SortedOpenAPIMixin31.class, MemberCategory.INVOKE_DECLARED_METHODS)
+                    .registerType(SortedSchemaMixin31.class, MemberCategory.INVOKE_DECLARED_METHODS);
         }
     }
 }
