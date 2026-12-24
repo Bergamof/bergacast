@@ -24,6 +24,7 @@ import java.util.Set;
 import java.util.UUID;
 import org.jspecify.annotations.Nullable;
 import org.springdoc.core.annotations.ParameterObject;
+import org.springframework.aot.hint.annotation.RegisterReflectionForBinding;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.web.PageableDefault;
@@ -51,6 +52,8 @@ import tools.jackson.databind.JsonNode;
 @RestController
 @RequestMapping(produces = {MediaTypes.HAL_JSON_VALUE, MediaType.APPLICATION_JSON_VALUE})
 @Tag(name = "Episodes")
+// Only named by an annotation: without this hint the native image describes the upload body without its parts.
+@RegisterReflectionForBinding(EpisodeUploadForm.class)
 class EpisodeController {
 
     private static final Set<String> SORTABLE_PROPERTIES =

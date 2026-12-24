@@ -8,7 +8,9 @@
 # Usage: BASE_URL=http://localhost:8080 MEDIA_URL=http://localhost:9090/bergacast ADMIN_USERNAME=admin \
 #        ADMIN_PASSWORD=... CORS_ORIGIN=https://admin.example backend/scripts/smoke-test.sh
 # MEDIA_URL is the public URL of the bucket, the backend's BERGACAST_MEDIA_BASE_URL.
-# Requires bash, curl, jq, sha256sum and head.
+# OPENAPI_REFERENCE (optional) is the document written by `./gradlew generateOpenApiSpec` for the same sources: the
+# served one must match it, apart from the server URL and the version.
+# Requires bash, curl, jq, diff, sha256sum and head.
 set -euo pipefail
 
 : "${BASE_URL:?BASE_URL is required}"
@@ -18,7 +20,7 @@ set -euo pipefail
 : "${CORS_ORIGIN:?CORS_ORIGIN is required (an origin listed in BERGACAST_CORS_ALLOWED_ORIGINS)}"
 STARTUP_TIMEOUT_SECONDS="${STARTUP_TIMEOUT_SECONDS:-60}"
 
-for tool in curl jq sha256sum head; do
+for tool in curl jq diff sha256sum head; do
     command -v "$tool" >/dev/null || { echo "Missing required tool: $tool" >&2; exit 1; }
 done
 
@@ -49,6 +51,8 @@ request() {
 
 header() { grep -i "^$1:" "$WORK_DIR/headers" | head -1 | cut -d' ' -f2- | tr -d '\r'; }
 path_of() { printf '%s' "$1" | sed -E 's#^https?://[^/]+##'; }
+# The parts of an OpenAPI document that do not depend on where and how the backend is deployed.
+comparable_openapi() { jq -S 'del(.servers, .info.version)' "$1"; }
 
 step "Waiting for the health endpoint"
 deadline=$((SECONDS + STARTUP_TIMEOUT_SECONDS))
@@ -195,7 +199,16 @@ request GET /robots.txt 200 | grep -qx 'Allow: /v3/api-docs' || fail "robots.txt
 [ "$(header X-Robots-Tag)" = "noindex, nofollow" ] || fail "X-Robots-Tag missing"
 
 step "OpenAPI document and Swagger UI"
-request GET /v3/api-docs 200 | jq -e '.openapi and (.paths | length > 0)' >/dev/null
+request GET /v3/api-docs 200 >"$WORK_DIR/openapi.json"
+jq -e '.openapi and (.paths | length > 0)' "$WORK_DIR/openapi.json" >/dev/null || fail "not an OpenAPI document"
+jq -e '.components.schemas.EpisodeUpload.properties | has("metadata") and has("audio") and has("image")' \
+    "$WORK_DIR/openapi.json" >/dev/null || fail "EpisodeUpload does not describe its three parts"
+jq -e 'all(.. | objects; has("types") | not)' "$WORK_DIR/openapi.json" >/dev/null ||
+    fail "the OpenAPI document exposes the non-standard types member"
+if [ -n "${OPENAPI_REFERENCE:-}" ]; then
+    diff <(comparable_openapi "$OPENAPI_REFERENCE") <(comparable_openapi "$WORK_DIR/openapi.json") ||
+        fail "the OpenAPI document differs from $OPENAPI_REFERENCE"
+fi
 request GET /swagger-ui/index.html 200 >/dev/null
 
 step "Administrator management (custom password constraint)"
