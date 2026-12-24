@@ -58,7 +58,7 @@
 
 <dialog
 	bind:this={dialog}
-	class:opaque
+	class={{ opaque }}
 	role="alertdialog"
 	aria-labelledby="{uid}-title"
 	aria-describedby="{uid}-description"
