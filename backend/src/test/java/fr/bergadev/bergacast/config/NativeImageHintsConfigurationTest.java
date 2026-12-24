@@ -10,6 +10,8 @@ import fr.bergadev.bergacast.web.InvalidField;
 import java.util.UUID;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.springdoc.core.deserializers.TypeSetDeserializer;
+import org.springdoc.core.mixins.SchemaTypeMixin;
 import org.springdoc.core.mixins.SortedOpenAPIMixin31;
 import org.springdoc.core.mixins.SortedSchemaMixin31;
 import org.springframework.aot.hint.MemberCategory;
@@ -57,7 +59,12 @@ class NativeImageHintsConfigurationTest {
     }
 
     @Test
-    void registersTheMixinsThatSpringdocUsesToWriteTheSortedOpenApiDocument() {
+    void registersTheMixinsThatSpringdocUsesToCopyAndWriteTheOpenApiDocument() {
+        assertThat(reflection.onType(SchemaTypeMixin.class)).accepts(hints);
+        assertThat(reflection
+                        .onType(TypeSetDeserializer.class)
+                        .withMemberCategory(MemberCategory.INVOKE_DECLARED_CONSTRUCTORS))
+                .accepts(hints);
         assertThat(reflection.onType(SortedOpenAPIMixin31.class)).accepts(hints);
         assertThat(reflection.onType(SortedSchemaMixin31.class)).accepts(hints);
     }
