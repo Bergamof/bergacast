@@ -2,9 +2,9 @@ plugins {
     java
     jacoco
     checkstyle
-    id("org.springframework.boot") version "4.2.0"
+    id("org.springframework.boot") version "4.2.1"
     id("com.diffplug.spotless") version "8.12.0"
-    id("org.graalvm.buildtools.native") version "1.1.19"
+    id("org.graalvm.buildtools.native") version "1.1.21"
 }
 
 group = "fr.bergadev"
@@ -22,15 +22,11 @@ repositories {
     mavenCentral()
 }
 
-val springdocVersion = "3.2.0"
+val springdocVersion = "3.3.0"
 val checkstyleVersion = "14.3.0"
 val jacocoVersion = "0.8.15"
 val palantirJavaFormatVersion = "2.102.0"
-val awsSdkVersion = "2.59.13"
-
-// swagger-core (springdoc) imports jackson-bom 2.22.1, which wins over the Jackson 2 managed by Spring Boot and has
-// known vulnerabilities. Remove once springdoc ships a swagger-core built on Jackson >= 2.22.3.
-val jackson2Version = "2.23.0"
+val awsSdkVersion = "2.61.4"
 
 dependencies {
     implementation(platform(org.springframework.boot.gradle.plugin.SpringBootPlugin.BOM_COORDINATES))
@@ -44,7 +40,6 @@ dependencies {
     implementation("org.springframework.boot:spring-boot-starter-hateoas")
     implementation("org.springframework.boot:spring-boot-starter-actuator")
     implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:$springdocVersion")
-    implementation(platform("com.fasterxml.jackson:jackson-bom:$jackson2Version"))
     implementation("org.postgresql:postgresql")
     // Object storage (Scaleway, S3 API): the JDK HttpURLConnection client keeps the native image small (no Netty, no Apache client).
     implementation(platform("software.amazon.awssdk:bom:$awsSdkVersion"))

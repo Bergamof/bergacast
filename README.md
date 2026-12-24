@@ -96,7 +96,7 @@ Trois images, une par module, construites chacune depuis son dossier (contexte `
 |-------|--------|------------------|
 | `bergacast-backend` | `ghcr.io/graalvm/native-image-community:25` (AOT Spring + `nativeCompile`) → `gcr.io/distroless/base-debian13:nonroot` (glibc seule, pas de shell, utilisateur `nonroot`) | ~ 70 Mo, ~ 120 Mo de RAM au repos (smoke test CI), démarrage ~ 1 s ; les parts multipart sont écrites dans `/tmp`, que la documentation Scaleway donne **en RAM** sur Serverless Containers (à vérifier) : dimensionner la mémoire du conteneur en conséquence (voir la limite d’envoi `BERGACAST_MAX_UPLOAD_SIZE`) |
 | `bergacast-migration` | `eclipse-temurin:25-jdk` (Gradle `installDist`, JRE réduit par `jlink`) → `gcr.io/distroless/base-debian13:nonroot` (comme le backend, pas de shell) | s’arrête une fois la base à jour |
-| `bergacast-frontend` | `node:26-alpine` (build statique, précompressé brotli/gzip) → `joseluisq/static-web-server:2.44.3-alpine` (utilisateur `sws`) | ~ 18 Mo, ~ 10 Mo de RAM |
+| `bergacast-frontend` | `node:26-alpine` (build statique, précompressé brotli/gzip) → `joseluisq/static-web-server:2.44.4-alpine` (utilisateur `sws`) | ~ 18 Mo, ~ 10 Mo de RAM |
 
 ## Démarrage rapide avec Docker Compose
 
@@ -163,7 +163,7 @@ S3Mock local (bucket `bergacast`, sans authentification). Modèle : [`.env.examp
 | npm | 12.2.2 | épinglé par `packageManager` dans `frontend/package.json` (voir ci-dessous) |
 | [Docker](https://www.docker.com/) avec Docker Compose v2 | récent | <https://docs.docker.com/get-started/get-docker/> — requis pour la base locale, les tests backend (Testcontainers) et l’image |
 
-Gradle n’a pas besoin d’être installé : le wrapper `backend/gradlew` (Gradle 9.9.3) est fourni.
+Gradle n’a pas besoin d’être installé : le wrapper `backend/gradlew` (Gradle 9.9.4) est fourni.
 
 ### Activation de l’auto-configuration de l’environnement
 

@@ -24,8 +24,8 @@ repositories {
 val liquibaseVersion = "4.33.0" // last 4.x line (Apache-2.0): Liquibase 5 moved to the non-open-source FSL license
 val postgresqlDriverVersion = "42.7.15"
 // The same password encoder as the backend (Spring Security delegating encoder), so that it can check what is stored.
-val springSecurityCryptoVersion = "7.2.0"
-val springCoreVersion = "7.1.0"
+val springSecurityCryptoVersion = "7.2.1"
+val springCoreVersion = "7.1.1"
 val junitVersion = "6.1.3"
 val assertjVersion = "3.27.7"
 val testcontainersVersion = "2.0.5"
