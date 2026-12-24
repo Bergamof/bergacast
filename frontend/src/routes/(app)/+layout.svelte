@@ -65,7 +65,7 @@
 </script>
 
 <a class="skip-link" href="#main-content">Aller au contenu</a>
-<div class="loading-bar" class:visible={loading} aria-hidden="true"></div>
+<div class={['loading-bar', { visible: loading }]} aria-hidden="true"></div>
 <p class="visually-hidden" role="status">{loading ? 'Chargement…' : ''}</p>
 <header>
 	<div class="header-content">

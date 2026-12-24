@@ -36,7 +36,7 @@ RUN jlink --add-modules java.base,java.logging,java.sql,java.xml,java.naming,jav
 # ---------------------------------------------------------------------------
 # Runtime: glibc, CA certificates and tzdata only, no shell
 # ---------------------------------------------------------------------------
-FROM gcr.io/distroless/base-debian13:nonroot@sha256:b829eafe301110cc1d4e506c54a34d3bec972934911e26c10cbd2900f85ab252 AS runtime
+FROM gcr.io/distroless/base-debian13:nonroot@sha256:90ec1ffea069bc956aefca8e868eaf22db7126950e25fc63913c07a5c518ec75 AS runtime
 
 COPY --from=build /jre/ /opt/java/
 COPY --from=build /workspace/build/install/bergacast-migration/lib/ /app/lib/
