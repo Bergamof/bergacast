@@ -61,7 +61,8 @@ runs:
         severities, ignored = Counter(), 0
         for result in report.get("Results") or []:
             severities.update(v["Severity"] for v in result.get("Vulnerabilities") or [])
-            ignored += len(result.get("ModifiedFindings") or [])
+            # Suppressed findings (--show-suppressed). The field is experimental: recheck it when upgrading Trivy.
+            ignored += len(result.get("ExperimentalModifiedFindings") or [])
         summary = (
             f"Trivy: {severities['CRITICAL']} critical, {severities['HIGH']} high"
             f" ({ignored} ignored) · {severities['MEDIUM']} medium, {severities['LOW']} low"
