@@ -28,7 +28,7 @@ RUN npm pkg set version="${VERSION}" && npm run build
 # ---------------------------------------------------------------------------
 # Runtime: static-web-server on Alpine (a shell is needed to write the runtime configuration)
 # ---------------------------------------------------------------------------
-FROM joseluisq/static-web-server:2.44.3-alpine@sha256:b3f7db31db9a68754205b3c0831fe5b066bd1daeb4f45aaa5007847a8c29ede2 AS runtime
+FROM joseluisq/static-web-server:2.44.4-alpine@sha256:aea1e92c0356af5e512845dee98823bf684e6fa89959f274c62f9c052d27aa58 AS runtime
 ENV SPA_ROOT=/srv/admin
 USER root
 # The image is rebuilt upstream only at each static-web-server release: pick up the Alpine security fixes
