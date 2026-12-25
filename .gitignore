@@ -15,7 +15,6 @@ backend/.gradle/
 backend/build/
 backend/bin/
 backend/out/
-backend/src/main/resources/static/admin/
 
 # Migration (Gradle)
 migration/.gradle/

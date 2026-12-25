@@ -1,3 +1,11 @@
+---
+paths:
+  - "backend/**"
+  - ".spectral.yaml"
+  - "frontend/src/lib/api/**"
+  - "frontend/lighthouse/**"
+---
+
 # API REST : obligatoirement RESTful
 
 Toute API REST du projet respecte les contraintes REST (niveau 3 du modèle de maturité de Richardson visé). Toute entorse est justifiée à Adrien et consignée dans les « Décisions techniques » du `CLAUDE.md`.
@@ -17,7 +25,7 @@ Toute API REST du projet respecte les contraintes REST (niveau 3 du modèle de m
 
 ## Application à Bergacast
 
-Choix du projet (le `CLAUDE.md` résume, ce fichier détaille ; entorses et leurs raisons : « Décisions techniques » du `CLAUDE.md`).
+Choix du projet (entorses et leurs raisons : « Décisions techniques » du `CLAUDE.md`, détail dans `docs/decisions.md`).
 
 - **Versionnement** : préfixe `/api/v1`. **Hypermédia** : HAL (`application/hal+json`, Spring HATEOAS, `RepresentationModelAssembler`).
 - **Chemins** centralisés dans `web/ApiPaths` (mappings, liens, règles de sécurité). Ressources :
