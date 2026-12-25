@@ -16,5 +16,4 @@ reporter, unless you prefer to stay anonymous.
 ## What the project checks
 
 Every pull request, and every night for `main`, is checked for known vulnerabilities in the dependencies and images
-(Trivy, `npm audit`), leaked secrets (gitleaks) and code issues (CodeQL); see the « Intégration continue » section of
-the [README](README.md).
+(Trivy, `npm audit`), leaked secrets (gitleaks) and code issues (CodeQL); see [`docs/ci-cd.md`](docs/ci-cd.md).

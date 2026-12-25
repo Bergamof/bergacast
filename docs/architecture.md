@@ -2,7 +2,23 @@
 
 À lire avant de modifier le code backend, la migration ou la SPA.
 
-## Architecture
+## Vue d’ensemble
+
+Monorepo à trois modules, une image chacun (contexte de build = son dossier, tests lancés en CI et non dans les builds) :
+
+| Module | Image | Exécution |
+|---|---|---|
+| `backend/` | `bergacast-backend` : natif GraalVM sur distroless (~70 Mo, ~120 Mo de RAM au repos, démarrage ~1 s) | conteneur serverless : API, OpenAPI, écriture des médias et flux, redirections `301` des anciennes URL |
+| `migration/` | `bergacast-migration` : JRE `jlink` sur distroless | job, avant le backend : applique le schéma puis s’arrête |
+| `frontend/` | `bergacast-frontend` : SPA sur static-web-server (~18 Mo, ~10 Mo de RAM) | conteneur serverless sur son propre domaine, appelle l’API en CORS |
+
+Dépendances externes : PostgreSQL (métadonnées) et un stockage objet compatible S3 (audio, images, flux RSS).
+Flux principal : publication → métadonnées en base et audio dans le bucket → `{slug}.xml` réécrit après commit →
+les applications d’écoute lisent le bucket, sans réveiller ni le backend ni la base.
+
+Les parts multipart sont écrites dans `/tmp`, en RAM sur Scaleway Serverless Containers selon leur documentation.
+
+## Code
 
 - Backend package-by-feature `fr.bergadev.bergacast` :
   - `podcast` (événements `PodcastFeedChanged`/`PodcastDeleted` publiés dans la transaction ; image du podcast dans `PodcastImage*` : métadonnées en base, contenu dans le bucket), `episode` (`EpisodePublication` : image facultative vérifiée avant l’audio, audio envoyé hors transaction, image écrite, puis épisode enregistré, objets supprimés si l’enregistrement échoue ; `EpisodeMetadataReader` ; image d’épisode : `EpisodeImage` (type embarqué), `EpisodeImages` (contrôle, réduction, écriture), `EpisodeImageService`/`Controller`), `audio` (`AudioUploads` : SHA-256 puis `PutObject`), `token` (jetons d’API), `adminuser` ;
