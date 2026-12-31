@@ -26,7 +26,7 @@ val springdocVersion = "3.3.0"
 val checkstyleVersion = "14.3.0"
 val jacocoVersion = "0.8.15"
 val palantirJavaFormatVersion = "2.102.0"
-val awsSdkVersion = "2.61.4"
+val awsSdkVersion = "2.61.7"
 
 dependencies {
     implementation(platform(org.springframework.boot.gradle.plugin.SpringBootPlugin.BOM_COORDINATES))
